@@ -1,0 +1,30 @@
+{
+  "start": "2025-12-22",
+  "end": "2026-12-21",
+  "sessions": 251,
+  "basic": 3890,
+  "name_screen": 3304,
+  "stocks": 200,
+  "liquidity_cutoff": 528284527.2,
+  "i1_ok": 191,
+  "pairs": 19900,
+  "both_i1": 18145,
+  "raw_5pct": 723,
+  "raw_i1_5pct": 433,
+  "i1_rank_spearman": 0.06714297389847292,
+  "holm_5pct": 0,
+  "confirmed": 0,
+  "confirmed_in_distance20": 0,
+  "rank_spearman": 0.08230977656621845,
+  "alpha": 0.05,
+  "max_lag": 5,
+  "autolag": "BIC",
+  "top": 20,
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "polars": "1.44.2",
+    "scipy": "1.17.0",
+    "statsmodels": "0.15.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tests": 1830800,
+  "global_holm_i1": 11,
+  "global_holm_i1_common20": 0,
+  "train_eg_checked": 1271,
+  "lists_checked": 1088,
+  "independent_rechecks": 1077,
+  "rank_rows": 21760,
+  "checks": "passed"
+}

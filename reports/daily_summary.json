@@ -1,0 +1,77 @@
+{
+  "start": "2019-12-23",
+  "end": "2026-12-21",
+  "sessions": 1758,
+  "early_closes": 14,
+  "files": 159,
+  "rows": 15520444,
+  "nulls": 0,
+  "nonfinite": 0,
+  "bad_ohlc": 0,
+  "nonpositive_low": 0,
+  "nonpositive_close": 0,
+  "nonpositive_volume": 656929,
+  "nonpositive_count": 607197,
+  "duplicates": 0,
+  "unknown_symbols": 1,
+  "assets": 15870,
+  "no_bars": 958,
+  "daily": {
+    "symbols": 14913,
+    "zero_volume": 656929,
+    "negative_volume": 0,
+    "zero_count": 607197,
+    "inactive": 1695,
+    "full_span": 5654,
+    "full_recent": 9491,
+    "gaps": 177917,
+    "with_gaps": 246,
+    "median_coverage": 1.0,
+    "last_at_end": 13211
+  },
+  "top": {
+    "symbols": 1000,
+    "zero_volume": 3850,
+    "negative_volume": 0,
+    "zero_count": 3850,
+    "inactive": 12,
+    "full_span": 975,
+    "full_recent": 988,
+    "gaps": 43,
+    "with_gaps": 1,
+    "median_coverage": 1.0,
+    "last_at_end": 988
+  },
+  "before_etf": 5295,
+  "ranked": 3457,
+  "eligible_diff": 0,
+  "same_order": true,
+  "top_diff": 0,
+  "cutoff": 68914795.5,
+  "median": 198526651.57,
+  "common_start": "2025-12-22",
+  "common_sessions": 251,
+  "common_non_etf_5usd": 3890,
+  "split_examples": [
+    {
+      "symbol": "AAPL",
+      "date": "2020-08-28",
+      "c": 124.81
+    },
+    {
+      "symbol": "AAPL",
+      "date": "2020-08-31",
+      "c": 129.04
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-06-07",
+      "c": 120.89
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2024-06-10",
+      "c": 121.79
+    }
+  ]
+}
