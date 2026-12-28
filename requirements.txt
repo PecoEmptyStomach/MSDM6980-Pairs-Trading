@@ -6,4 +6,3 @@ statsmodels==0.15.0
 matplotlib==3.11.2
 Pillow==12.3.0
 fonttools==4.66.1
-tzdata

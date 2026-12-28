@@ -4,18 +4,42 @@
 
 已完成单期筛选、92 个形成窗口的滚动排名、样本外收敛验证和敏感性分析。对齐 19 个截止日后，三个月验证期内，协整排名法与距离法的未收敛率分别为 63.5% 和 71.1%。下一步拟用新留出期复核全池六个月协整排名与同条件距离法。盈利能力尚待检验。
 
-## 快速复核
+## 独立 Python 环境
 
-从仓库根目录运行。原实验使用 Python 3.14.8，依赖版本见 [requirements.txt](requirements.txt)。
+请使用 Python 3.14（原实验为 3.14.8）。固定版本的 NumPy 要求 Python 3.12 或以上。依赖清单仅包含项目直接使用的八个库。NumPy、SciPy、pandas、Polars 和 statsmodels 用于数据处理和统计计算，Matplotlib、Pillow 和 fonttools 用于绘图与 PDF 排版。
+
+在仓库根目录创建项目专用环境。macOS 和 Linux 使用以下命令。
 
 ~~~sh
-python -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
+~~~
+
+Windows PowerShell 使用以下命令。
+
+~~~powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+~~~
+
+激活后安装依赖并检查版本兼容性。
+
+~~~sh
 python -m pip install -r requirements.txt
+python -m pip check
+~~~
+
+可选的分钟审计需要系统提供 America/New_York 时区。缺少时区数据库的系统可运行 python -m pip install tzdata。
+
+## 快速复核
+
+在已激活的环境中运行以下命令。
+
+~~~sh
 python -B verify_summary.py
 ~~~
 
-Windows PowerShell 用 .venv/Scripts/Activate.ps1 激活环境。脚本从 [逐对记录](results/final/pairs.csv.gz) 筛选 matched=True 且 sample=rank 的记录，重算 48 组主表并逐列比对。此步骤无需行情。完整核验见 [verification.json](results/final/verification.json)。
+脚本从 [逐对记录](results/final/pairs.csv.gz) 筛选 matched=True 且 sample=rank 的记录，重算 48 组主表并逐列比对。此步骤无需行情。完整核验见 [verification.json](results/final/verification.json)。
 
 ## 从原始数据重建
 

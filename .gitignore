@@ -44,3 +44,13 @@ tmp/
 *.kdbx
 id_rsa*
 id_ed25519*
+VENV/
+ENV/
+.virtualenv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
