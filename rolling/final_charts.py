@@ -82,5 +82,7 @@ def compare():
 
 
 if __name__=='__main__':
-    cases()
+    import sys
+    if '--cases' in sys.argv:
+        cases()
     compare()

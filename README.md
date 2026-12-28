@@ -2,7 +2,11 @@
 
 [三页报告](reports/美股配对筛选研究.pdf) · [图文版](reports/美股配对筛选研究.md) · [主表](results/final/matched.csv) · [指标说明](rolling/README.md)
 
-已完成单期筛选、92 个形成窗口的滚动排名、样本外收敛验证和敏感性分析。对齐 19 个截止日后，三个月验证期内，协整排名法与距离法的未收敛率分别为 63.5% 和 71.1%。下一步拟用新留出期复核全池六个月协整排名与同条件距离法。盈利能力尚待检验。
+六个月形成期、全池配对。按 26 个历史季度的三个月表现，建议将协整统计量前 200 对、距离前 100 对合并研究。最新一期截止 2026-12-21，去重后有 298 对，其中仅 ADP–CME 符合正式协整标准。该期没有样本外行情，历史结果也没有检验交易收益。
+
+[最新名单](results/pools/latest_candidates.csv) · [历史逐季名单](results/pools/history_candidates.csv) · [最新完整排名](results/pools/latest_ranking.csv) · [正式通过名单](results/pools/confirmed.csv) · [四档规模对照](results/pools/quality.csv)
+
+历史完整排名 history_ranking.parquet 按仓库规则仅保存在本地 results/pools，重建方式见下文。历史名单仅含当时可见数据，具体字段与使用限制见[复现说明](rolling/README.md)。
 
 ## 独立 Python 环境
 
@@ -55,6 +59,8 @@ python -B rolling/rank.py
 python -B rolling/convergence.py
 python -B rolling/check_final.py
 python -B rolling/sensitivity.py
+python -B rolling/pool_size.py
+python -B rolling/check_pools.py
 python -B rolling/final_charts.py
 python -B rolling/render_study.py
 ~~~

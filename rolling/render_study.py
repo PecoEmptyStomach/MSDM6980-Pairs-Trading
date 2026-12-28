@@ -75,16 +75,22 @@ def draw(blocks,n,fs):
         elif block.startswith('|'):
             rows = [list(map(str.strip,s.strip('|').split('|'))) for s in block.splitlines()]
             rows.pop(1)
-            font=9.4
+            font=9.4 if n!=3 else 9.1
             span=[max(width(x,font,1) for x in col)+12 for col in zip(*rows)]
+            while sum(span)>B and n!=1:
+                font -= .1
+                span=[max(width(x,font,1) for x in col)+12 for col in zip(*rows)]
+            assert font>=8, (font,span)
             extra = (B-sum(span))/len(span)
             widths = [80,B-80] if n==1 else [i+extra for i in span]
-            rh = 18.0
+            rh = 18 if n!=3 else 17.5
             for i,r in enumerate(rows):
-                rect(X,y,B,rh,ink if i==0 else ('#edf4f6' if i%2 else '#f6f9fa'))
+                focus = (n==3 and r[-1]=='是') or (n==2 and r[:2] in (['协整','200'],['距离','100']))
+                fill = '#ccebe6' if focus else ('#edf4f6' if i%2 else '#f6f9fa')
+                rect(X,y,B,rh,ink if i==0 else fill)
                 x=X
                 for j,s in enumerate(r):
-                    align='left' if j==0 or n==1 else 'right'
+                    align='left' if j==0 or n==1 or (n==3 and j<=2) else 'right'
                     txt(x+7 if align=='left' else x+widths[j]-7,y+(rh-font)/2-0.25,s,font,
                         int(i==0),'white' if not i else ink,align)
                     x+=widths[j]
@@ -105,6 +111,7 @@ def draw(blocks,n,fs):
         else:
             lead=block.startswith('**')
             body=block.replace('**','')
+
             step=fs*1.49
             pad=10 if lead else 0
             group=list(lines(body,fs,B-2*pad,int(lead)))
@@ -125,7 +132,7 @@ with PdfPages(DIR/'美股配对筛选研究.pdf',metadata={'Title':'美股配对
         for fs in [11.2,11,10.8,10.6,10.4,10.2,10,9.8,9.6,9.4,9.2,9.0,8.8]:
             fig=plt.figure(figsize=(W/72,H/72))
             txt(X,22,'MSDM 6980    /    PAIRS TRADING',9,1,teal)
-            txt(W-X,22,['样本与方法','评价与结果','参数与结论'][n-1],9,1,muted,'right')
+            txt(W-X,22,['数据与方法','候选池规模','最新配对名单'][n-1],9,1,muted,'right')
             rect(X,38,B,.7,'#b0c3ca')
             rect(X,800,B,.7,'#b0c3ca')
             txt(X,809,'统计套利研究     /     日度配对筛选',8.6,0,muted)
