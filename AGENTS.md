@@ -8,7 +8,7 @@
 ## 当前交接
 
 - 数据检查与单期筛选已完成，单期结果位于 results 根目录。滚动排名、股票池与日线缓存保存在 results/rolling，历史行业标签和授权说明位于 Data/industry。后续优先复用这些文件。
-- 本轮任务已完成。最终三页中文报告为 reports/美股配对筛选研究.pdf，配套 Markdown 是排版源稿。复现流程和结果索引见 rolling/README.md。当前结果保存在 results/final，主表为 matched.csv。
+- 本轮任务已完成。候选池研究最终三页中文报告为 reports/美股配对筛选研究.pdf，配套 Markdown 是排版源稿。复现流程和结果索引见 rolling/README.md。形成期对照实验保存在 results/final，主表为 matched.csv。候选池主结果见 results/pools/quality.csv 和 combined.csv，快速核验使用 python -B rolling/check_pools.py --published-only。
 - 每季仅用当时可用的股票池与行业快照，比较 6、12、18、24 个月形成期，全池与同行业，随后 1、3、6 个月验证。主表对齐 19 个共同截止日。完整形成期价差参数冻结。核心指标仅用未收敛率、平均收敛时间、每 60 日穿越次数和样本外 ADF 通过率。区分未触发、未完成、缺价、排名和检验显著性。
 - 追加的候选池研究在 results/pools，运行 rolling/pool_size.py 与 rolling/check_pools.py。全股票池、6 个月形成、3 个月验证共 26 期。建议 EG 前 200 和 SSD 前 100 合并去重，正式协整名单不按名次截断。历史与最新名单分开，禁止把 outcomes.csv.gz 验证结果用于选股。最新一期截至 2026-12-21，尚无验证期，注意 HON 分拆造成的价格跳变和榜单集中。未检验盈利能力。
 

@@ -40,10 +40,13 @@ python -m pip check
 在已激活的环境中运行以下命令。
 
 ~~~sh
+python -B rolling/check_pools.py --published-only
 python -B verify_summary.py
 ~~~
 
-脚本从 [逐对记录](results/final/pairs.csv.gz) 筛选 matched=True 且 sample=rank 的记录，重算 48 组主表并逐列比对。此步骤无需行情。完整核验见 [verification.json](results/final/verification.json)。
+第一条命令核对 7,551 条历史候选、298 条最新候选、最新完整排名和 24 组规模指标，并与先前前 20 名的结果交叉核对。[候选池核验记录](results/pools/verification.json)
+
+第二条命令从 [逐对记录](results/final/pairs.csv.gz) 筛选 matched=True 且 sample=rank 的记录，重算 48 组主表并逐列比对。此步骤无需行情。完整核验见 [verification.json](results/final/verification.json)。
 
 ## 从原始数据重建
 

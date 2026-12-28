@@ -12,7 +12,7 @@ else:
     from pool_size import DEST, SIZES, N, rank, cv, holm_adjust
 
 
-def check():
+def check(*, published_only=False):
     def read(name):
         return pd.read_csv(DEST/name)
     counts = read('counts.csv')
@@ -20,8 +20,11 @@ def check():
     candidates = pd.concat([history,latest], ignore_index=True)
     confirmed = read('confirmed.csv')
     oos = read('outcomes.csv.gz')
-    prices = pd.read_csv(rank.OUT/'prices.csv', index_col=0)
-    last = prices.index[-1]
+    if published_only:
+        last = counts.cutoff.max()
+    else:
+        prices = pd.read_csv(rank.OUT/'prices.csv', index_col=0)
+        last = prices.index[-1]
     assert latest.cutoff.unique().tolist() == [last] and history.cutoff.max() < last
     assert (oos['first'] > oos.cutoff).all() and oos.cutoff.max() < last
     assert len(oos) == (26+26+25)*400
@@ -29,10 +32,18 @@ def check():
     assert not (set(candidates.columns) & {'status','first_trigger','first_return','adf_pass','horizon'})
     assert len(counts)==27 and counts.pool_size.sum()==len(candidates)
     assert counts.confirmed.sum()==len(confirmed)
-    archive = pl.scan_parquet(DEST/'history_ranking.parquet')
-    assert archive.select(pl.len()).collect().item()==26*N
+    if not published_only:
+        archive = pl.scan_parquet(DEST/'history_ranking.parquet')
+        assert archive.select(pl.len()).collect().item()==26*N
     n = 0
     for w in counts.itertuples():
+        if published_only and w.cutoff != last:
+            a = history[history.cutoff == w.cutoff]
+            assert len(a) == w.pool_size == 300 - w.pool_overlap
+            assert a.in_eg200.sum() == 200 and a.in_ssd100.sum() == 100
+            assert (a.in_eg200 | a.in_ssd100).all()
+            assert confirmed.cutoff.eq(w.cutoff).sum() == w.confirmed
+            continue
         if w.cutoff==last:
             d = read('latest_ranking.csv')
         else:
@@ -51,7 +62,8 @@ def check():
         assert pairs(a[a.in_ssd100])==pairs(d[d.ssd_rank<=100])
         assert pairs(confirmed[confirmed.cutoff==w.cutoff])==pairs(d[d.i1 & (d.holm_all<=.05)])
         assert (d.confirmed==(d.i1 & (d.holm_all<=.05))).all()
-        train = prices.loc[d.first_session.iloc[0]:d.last_session.iloc[0]]
+        if not published_only:
+            train = prices.loc[d.first_session.iloc[0]:d.last_session.iloc[0]]
         for score in ['eg','ssd']:
             ordered = d.sort_values([score,'y','x'])
             np.testing.assert_array_equal(ordered[score+'_rank'],np.arange(1,N+1))
@@ -60,6 +72,8 @@ def check():
                 for h,g in tests.groupby('horizon'):
                     assert list(zip(g.y,g.x)) == list(zip(ordered.y[:200],ordered.x[:200]))
                     assert list(g['rank'])==list(range(1,201))
+            if published_only:
+                continue
             # Independent spot checks using the source prices at every selection boundary.
             for k in [1,*SIZES]:
                 r = ordered.iloc[k-1]
@@ -99,6 +113,10 @@ def check():
               (valid.adf_stat<valid.adf_cv5).mean()])
         p = valid.groupby('cutoff').get_group(valid.cutoff.iloc[0]).adf_p
         np.testing.assert_allclose(holm_adjust(p),multipletests(p,method='holm')[1])
+    if published_only:
+        print(f"Verified {len(history)} historical and {len(latest)} latest candidates, "
+              f"{len(oos)} outcomes and 24 summary groups")
+        return
     audit = dict(verified=True,ranking_rows=len(counts)*N,boundaries_checked=n,
                  historical_pool_rows=len(history),latest_pool_rows=len(latest),
                  outcomes=len(oos),top20_reconciled=len(old),summary_groups=24)
@@ -107,4 +125,8 @@ def check():
 
 
 if __name__=='__main__':
-    check()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--published-only', action='store_true',
+                        help='Check published tables without local prices or historical rankings')
+    check(**vars(parser.parse_args()))

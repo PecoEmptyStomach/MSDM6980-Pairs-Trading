@@ -20,7 +20,7 @@ PY=python  # 本机使用父目录环境时，改为 PY="$(dirname "$PWD")/.venv
 "$PY" -B rolling/render_study.py
 ```
 
-本机为 Python 3.14.8、NumPy 2.5.3、SciPy 1.17.0、pandas 3.0.6、Polars 1.44.2、statsmodels 0.15.0、Matplotlib 3.11.2。排版使用 macOS 的 Hiragino Sans GB 和 STHeiti。图表从结果自动生成，PDF 读取定稿的 Markdown 和两张图。更换数据或参数后要同步核对正文与表格。
+本机为 Python 3.14.8、NumPy 2.5.3、SciPy 1.17.0、pandas 3.0.6、Polars 1.44.2、statsmodels 0.15.0、Matplotlib 3.11.2。排版使用 macOS 的 Hiragino Sans GB 和 STHeiti。图表从结果自动生成，PDF 读取定稿的 Markdown 和一张图。更换数据或参数后要同步核对正文与表格。
 
 如需从更早阶段重建，沿用上述环境配置，以同样的 Python 和 -B 参数运行以下文件。
 
