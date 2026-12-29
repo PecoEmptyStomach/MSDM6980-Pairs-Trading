@@ -1,6 +1,16 @@
 # MSDM6980 · 美股配对筛选
 
-[三页报告](reports/美股配对筛选研究.pdf) · [图文版](reports/美股配对筛选研究.md) · [主表](results/final/matched.csv) · [指标说明](rolling/README.md)
+[两版实验对比](reports/新旧版实验对比.md) · [扩展版报告](reports/美股配对筛选研究_日成交额500万美元.pdf) · [标普版报告](reports/美股配对筛选研究.pdf)
+
+## 扩展版 · 近半年日成交额中位数至少 500 万美元
+
+在相同的 26 个历史季度，每季取前 20 对，距离法的三个月未收敛率为 48.6%，协整法为 59.7%。建议先看距离法前 20 对，扩展至前 100 对。2026-12-21 截止的六个月形成期内，2,772 只股票中有 98 对通过正式协整检验，其中 87 对含 PAYO。
+
+[图文版](reports/美股配对筛选研究_日成交额500万美元.md) · [逐期筛选统计](results/turnover5m/schedule.csv) · [四档规模对照](results/turnover5m/quality.csv) · [核验记录](results/turnover5m/verification.json)
+
+## 标普版 · 标普 500 成分股中流动性最高的 200 只合格股票
+
+[图文版](reports/美股配对筛选研究.md) · [主表](results/final/matched.csv) · [指标说明](rolling/README.md)
 
 六个月形成期、全池配对。按 26 个历史季度的三个月表现，建议将协整统计量前 200 对、距离前 100 对合并研究。最新一期截止 2026-12-21，去重后有 298 对，其中仅 ADP–CME 符合正式协整标准。该期没有样本外行情，历史结果也没有检验交易收益。
 
@@ -52,6 +62,8 @@ python -B verify_summary.py
 
 通过团队授权渠道取得 Alpaca SIP 数据包，放在 Data/alpaca-pairs-funnel.zip（约 13 GB）。包内根目录为 alpaca-pairs-funnel/，含 stage1_daily 日线 Parquet 与 universe 交易日历及股票资料。日线覆盖 2019-12-23 至 2026-12-21。行业快照随仓库提供。[来源与许可](Data/industry/README.md)
 
+### 标普版
+
 按下列顺序执行。select_pairs 会提取日线和股票资料，生成 results 根目录的单期实验。audit_daily 输出日线审计。可选的 prepare.py 还会审计分钟数据。
 
 ~~~sh
@@ -69,6 +81,21 @@ python -B rolling/render_study.py
 ~~~
 
 rolling/rank.py 生成本地价格和排名缓存。后续脚本依次计算收敛结果、独立核验和比较、敏感性分析、绘图与排版。脚本会覆盖同名输出，调整参数后需同步修订 reports 中的报告源稿和表格。
+
+### 扩展版
+
+先完成上面的标普版重建，供跨样本核验使用。排名步骤需安装 clang。扩展版的逐对名单与行情缓存由以下命令在本地生成，汇总结果见 [results/turnover5m](results/turnover5m)。
+
+~~~sh
+python -B screen_broad.py
+python -B -m rolling.broad_rank
+python -B -m rolling.broad_select
+python -B -m rolling.broad_evaluate
+python -B -m rolling.broad_sensitivity
+python -B -m rolling.broad_check
+python -B -m rolling.broad_charts
+python -B rolling/render_study.py --broad
+~~~
 
 绘图自动查找中文字体，也可提供 fonts/chart.ttf。PDF 原版排版使用 macOS 黑体，其他系统请提供 fonts/Light.ttf 和 fonts/Medium.ttf 两款中文字体。字体会影响换行与分页。
 
