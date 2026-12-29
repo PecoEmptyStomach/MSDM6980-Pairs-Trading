@@ -1,5 +1,6 @@
 """Typeset the three Markdown sections on A4 using local fonts and Matplotlib."""
 import os
+import sys
 from pathlib import Path
 import re
 from fontTools.ttLib import TTFont
@@ -14,6 +15,9 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.patches import Rectangle
 
 DIR = ROOT/'reports'
+broad = '--broad' in sys.argv
+stem = '美股配对筛选研究_日成交额500万美元' if broad else '美股配对筛选研究'
+highlight = [['距离','20'],['距离','100']] if broad else [['协整','200'],['距离','100']]
 TMP = ROOT/'tmp/pdfs'
 TMP.mkdir(exist_ok=True,parents=True)
 W,H = 595,842
@@ -85,7 +89,7 @@ def draw(blocks,n,fs):
             widths = [80,B-80] if n==1 else [i+extra for i in span]
             rh = 18 if n!=3 else 17.5
             for i,r in enumerate(rows):
-                focus = (n==3 and r[-1]=='是') or (n==2 and r[:2] in (['协整','200'],['距离','100']))
+                focus = (n==3 and r[-1]=='是') or (n==2 and r[:2] in highlight)
                 fill = '#ccebe6' if focus else ('#edf4f6' if i%2 else '#f6f9fa')
                 rect(X,y,B,rh,ink if i==0 else fill)
                 x=X
@@ -126,8 +130,8 @@ def draw(blocks,n,fs):
     return y
 
 
-pages = (DIR/'美股配对筛选研究.md').read_text().strip().split('\n---\n')
-with PdfPages(DIR/'美股配对筛选研究.pdf',metadata={'Title':'美股配对筛选与样本外收敛研究'}) as pdf:
+pages = (DIR/(stem+'.md')).read_text().strip().split('\n---\n')
+with PdfPages(DIR/(stem+'.pdf'),metadata={'Title':stem if broad else '美股配对筛选与样本外收敛研究'}) as pdf:
     for n,page in enumerate(pages,1):
         for fs in [11.2,11,10.8,10.6,10.4,10.2,10,9.8,9.6,9.4,9.2,9.0,8.8]:
             fig=plt.figure(figsize=(W/72,H/72))

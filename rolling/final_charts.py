@@ -1,6 +1,9 @@
 """Plots for the final four-metric report, based only on frozen results."""
 import os
-from convergence import BASE,ROOT,OUT
+if __package__:
+    from .convergence import BASE,ROOT,OUT
+else:
+    from convergence import BASE,ROOT,OUT
 os.environ['MPLCONFIGDIR'] = str(ROOT/'tmp/mpl')
 import matplotlib
 matplotlib.use('Agg')
