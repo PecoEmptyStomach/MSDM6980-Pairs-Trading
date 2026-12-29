@@ -54,3 +54,8 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+
+# Local instrument descriptions and per-symbol liquidity from the supplied dataset
+/results/broad/latest.csv
+/results/broad/screen.csv
+/results/broad/windows.csv.gz
