@@ -59,3 +59,11 @@ dist/
 /results/broad/latest.csv
 /results/broad/screen.csv
 /results/broad/windows.csv.gz
+
+# Rebuilt daily panel, large numerical caches and per-security formation lists
+/results/turnover5m/panel.npz
+/results/turnover5m/scores/
+/results/turnover5m/*candidates.csv
+/results/turnover5m/confirmed.csv
+/results/turnover5m/lists.csv.gz
+/results/turnover5m/outcomes.csv.gz
